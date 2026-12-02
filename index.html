@@ -627,6 +627,14 @@ body.lb-on { overflow: hidden; }
 .at-sinal { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: -2px; }
 .at-sinal .c-hint { margin: 0 2px 0 0; }
 .at-pg-res { margin: 10px 0 0; }
+.at-troca { margin: 10px 0 0; }
+.at-troca-ed { margin-top: 8px; padding: 12px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg); }
+.at-troca-ed[hidden] { display: none; }
+.at-troca-h { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+.at-troca-ed textarea { font: inherit; font-size: 1rem; color: var(--ink); background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--radius); padding: 7px 9px; width: 100%; resize: vertical; }
+.at-troca-ref-bt { opacity: .55; margin-top: 6px; }
+.at-troca-int { margin: 6px 0 0; }
+body.cliente .at-troca-ref-bt, body.cliente #at-troca-ref, body.cliente .at-troca-int { display: none !important; }
 
 .at-desc { margin: 14px 0 6px; padding-top: 10px; border-top: 1px solid var(--line-strong); min-height: 8px; }
 .at-desc-add { appearance: none; border: 0; background: none; padding: 2px 0; font: inherit; font-size: .82rem; color: var(--muted); cursor: pointer; }
@@ -894,7 +902,7 @@ window.esPdfTxt = function (doc, partes, x, y, hh, cor, ali) {   // texto com o 
 .at-cod { font: 700 1.15rem/1.2 "Saira", ui-monospace, monospace; letter-spacing: .2em; padding: 4px 10px; border-radius: 6px; background: var(--soft, rgba(127, 127, 127, .12)); }
 </style>
 </head>
-<body><style>#versao-painel{position:fixed;right:8px;bottom:calc(5px + env(safe-area-inset-bottom,0px));z-index:5;font:10px/1 system-ui,-apple-system,sans-serif;letter-spacing:.04em;color:rgba(150,155,165,.65);pointer-events:none;user-select:none}</style><div id="versao-painel" aria-hidden="true">v114</div>
+<body><style>#versao-painel{position:fixed;right:8px;bottom:calc(5px + env(safe-area-inset-bottom,0px));z-index:5;font:10px/1 system-ui,-apple-system,sans-serif;letter-spacing:.04em;color:rgba(150,155,165,.65);pointer-events:none;user-select:none}</style><div id="versao-painel" aria-hidden="true">v117</div>
 <header class="band">
   <div class="band-in">
     <svg class="logo" viewBox="169.87 251.16 502.02 92.63" role="img" aria-label="Euronav"><path class="w" d="M 185.03 327.74 L 229.56 327.74 C 232.53 327.74 234.85 327.06 236.49 325.70 C 237.94 324.19 238.76 322.36 238.96 320.21 L 240.79 300.62 L 190.23 300.62 C 186.73 300.62 183.42 301.40 180.30 302.97 C 176.35 304.96 174.01 307.65 173.27 311.04 L 170.86 336.83 C 172.16 340.80 176.08 342.79 182.61 342.79 L 238.66 342.71 L 239.22 335.89 L 190.15 335.89 C 186.78 335.58 184.93 334.45 184.59 332.52 Z M 194.44 306.81 L 227.98 306.81 L 227.08 316.53 C 226.94 318 226.35 319.30 225.30 320.45 C 224.19 321.18 222.37 321.55 219.87 321.55 L 185.61 321.55 L 186.42 312.92 C 186.60 311.04 187.52 309.53 189.19 308.38 C 190.70 307.33 192.45 306.81 194.44 306.81 Z M 300.33 300.62 L 296.98 336.60 L 263.74 336.60 C 261.70 336.60 260.05 336.10 258.78 335.11 C 257.32 333.96 256.69 332.42 256.87 330.48 L 259.66 300.62 L 245.55 300.62 L 242.62 331.97 C 242.66 335.42 244.62 338.19 248.50 340.28 C 251.64 341.95 254.93 342.79 258.38 342.79 L 310.58 342.79 L 314.52 300.62 Z M 358.94 300.62 L 319.28 300.62 L 315.34 342.79 L 329.68 342.79 L 333.05 306.81 L 353.58 306.81 C 355.62 306.81 357.30 307.31 358.62 308.30 C 360.07 309.45 360.71 310.99 360.53 312.92 L 360.13 317.24 L 374.40 317.24 L 374.95 311.28 C 374.86 307.83 372.84 305.08 368.90 303.05 C 365.76 301.43 362.44 300.62 358.94 300.62 Z M 433.07 300.62 L 380.71 300.62 L 377.78 331.97 C 377.82 335.42 379.78 338.19 383.66 340.28 C 386.80 341.95 390.09 342.79 393.54 342.79 L 445.74 342.79 L 448.69 311.28 C 448.59 307.83 446.65 305.08 442.87 303.05 C 439.83 301.43 436.57 300.62 433.07 300.62 Z M 431.98 336.60 L 398.90 336.60 C 396.86 336.60 395.21 336.10 393.94 335.11 C 392.48 333.96 391.84 332.42 392.02 330.48 L 394.24 306.81 L 427.63 306.81 C 429.66 306.81 431.26 307.31 432.42 308.30 C 433.78 309.45 434.37 310.99 434.19 312.92 Z M 506.80 300.62 L 454.44 300.62 L 450.50 342.79 L 465.08 342.79 L 468.44 306.81 L 501.36 306.81 C 503.40 306.81 505.11 307.33 506.50 308.38 C 507.89 309.42 508.50 310.94 508.31 312.92 L 505.52 342.79 L 519.87 342.79 L 522.81 311.28 C 522.71 307.83 520.70 305.08 516.76 303.05 C 513.62 301.43 510.30 300.62 506.80 300.62 Z M 580.37 300.62 L 528.56 300.62 L 527.98 306.81 L 574.93 306.81 C 576.97 306.81 578.71 307.36 580.15 308.46 C 581.59 309.55 582.22 311.07 582.04 313.00 L 581.82 315.35 L 537.92 315.35 C 531.29 315.35 527.48 317.78 526.50 322.64 L 525.35 334.95 C 526.07 340.17 530.26 342.79 537.95 342.79 L 593.28 342.79 L 596.21 311.44 C 596.11 308.04 594.12 305.30 590.24 303.21 C 587.01 301.48 583.72 300.62 580.37 300.62 Z M 545.42 335.81 C 542.16 335.50 540.35 334.37 540.01 332.44 L 540.67 325.39 C 540.84 323.56 541.63 322.41 543.03 321.94 C 543.79 321.68 545.39 321.55 547.85 321.55 L 581.24 321.55 L 579.91 335.81 Z M 656.61 300.62 L 653.25 336.60 L 634.67 336.60 L 614.06 321.55 L 616.01 300.62 L 601.98 300.62 L 600.03 321.55 L 629.47 342.79 L 666.94 342.79 L 670.88 300.62 Z M 656.61 300.62 "/><path class="a" d="M 487.59 252.16 L 471.12 274.21 L 454.65 296.25 L 483.80 287.72 L 487.59 282.64 L 491.38 287.72 L 520.53 296.25 L 504.06 274.21 Z M 487.59 252.16 "/></svg>
@@ -1263,6 +1271,27 @@ window.esPdfTxt = function (doc, partes, x, y, hh, cor, ali) {   // texto com o 
             <div class="c-kpi"><span class="c-kpi-l"><i class="c-sw" style="background:#2E8A55"></i>Resultado</span><span class="c-kpi-v" id="v-res">–</span></div>
             <div class="c-kpi"><span class="c-kpi-l">Margem final (sobre o preço)</span><span class="c-kpi-v" id="v-mg">–</span></div>
           </div>
+          <h3 class="c-h3" style="margin-top:16px">Embarcação usada na entrada</h3>
+          <p class="c-hint" style="margin:0 0 10px">O valor para o cliente vai na proposta e na nota fiscal e sobe o preço do barco. O valor real é o que a Euronav espera na revenda e é o que entra na margem. O preço de fechamento acima é a venda real.</p>
+          <div class="v-mgrid">
+            <label class="c-f"><span>Valor para o cliente (R$)</span><input type="number" id="v-tr-cli" min="0" step="1000"></label>
+            <label class="c-f"><span>Valor real para revenda (R$)</span><input type="number" id="v-tr-real" min="0" step="1000"></label>
+          </div>
+          <table class="c-comp" style="margin-top:10px"><tbody id="v-tr-lines"></tbody></table>
+          <div class="pv-row" id="v-tr-row" hidden><button type="button" class="mv-bt forte" id="v-tr-aplicar">Aplicar a troca ao atendimento</button></div>
+          <p class="pv-msg" id="v-tr-msg" aria-live="polite"></p>
+          <h3 class="c-h3" style="margin-top:16px">Parcelas com juros</h3>
+          <p class="c-hint" style="margin:0 0 10px">Simule o saldo parcelado com juros ao mês. Dá para calcular a parcela a partir do saldo, ou informar a parcela que o cliente propõe e ver o valor presente. O valor presente é o que conta para a margem.</p>
+          <div class="v-mgrid">
+            <label class="c-f"><span>O que calcular</span><select id="v-pj-modo"><option value="parcela">Valor da parcela</option><option value="vp">Valor presente (informo a parcela)</option></select></label>
+            <label class="c-f"><span>Entrada em dinheiro (R$)</span><input type="number" id="v-pj-ent" min="0" step="1000"></label>
+            <label class="c-f"><span>Juros ao mês (%)</span><input type="number" id="v-pj-j" min="0" step="0.1"></label>
+            <label class="c-f"><span>Número de parcelas</span><input type="number" id="v-pj-n" min="1" max="36" step="1"></label>
+            <label class="c-f" id="v-pj-p-l" hidden><span>Valor da parcela (R$)</span><input type="number" id="v-pj-p" min="0" step="100"></label>
+          </div>
+          <table class="c-comp" style="margin-top:10px"><tbody id="v-pj-lines"></tbody></table>
+          <div class="pv-row" id="v-pj-row" hidden><button type="button" class="mv-bt forte" id="v-pj-aplicar">Aplicar o pagamento e a troca ao atendimento</button></div>
+          <p class="pv-msg" id="v-pj-msg" aria-live="polite"></p>
           <h3 class="c-h3">Impostos no fechamento (Lucro Presumido)</h3>
           <table class="c-comp"><tbody id="v-tax"></tbody></table>
         </div>
@@ -1367,13 +1396,27 @@ window.esPdfTxt = function (doc, partes, x, y, hh, cor, ali) {   // texto com o 
           <h2 class="at-h"><span class="at-n">5</span>Pagamento e entrega</h2>
           <div class="ct-grid">
             <label class="c-f"><span>Mês e ano de entrega</span><input type="month" id="ct-entrega" value="2027-03"></label>
-            <label class="c-f"><span>Entrada (R$)</span><input type="number" id="ct-sinal" min="0" step="1000"></label>
+            <label class="c-f"><span id="ct-sinal-l">Entrada (R$)</span><input type="number" id="ct-sinal" min="0" step="1000"></label>
             <div class="at-sinal ct-w">
               <div class="at-sinal-h"><span>Entrada em % do valor total</span><b id="at-sinal-pct">0%</b></div>
               <input type="range" id="at-sinal-sl" class="v-slider" min="0" max="100" step="5" value="0" aria-label="Entrada em porcentagem do valor total">
               <div class="at-desc-f"><span>0%</span><span>100%</span></div>
             </div>
-            <label class="c-f"><span>Parcelas do saldo</span><input type="number" id="ct-parc" min="1" max="12" step="1" value="4"></label>
+            <label class="c-f"><span>Parcelas do saldo</span><input type="number" id="ct-parc" min="1" max="36" step="1" value="4"></label>
+            <label class="c-f"><span>Juros ao mês (%)</span><input type="number" id="ct-juros" min="0" step="0.1" placeholder="0"></label>
+          </div>
+          <div class="at-troca">
+            <button class="at-desc-add" type="button" id="at-troca-add">+ embarcação na entrada</button>
+            <div class="at-troca-ed" id="at-troca-ed" hidden>
+              <div class="at-troca-h"><span class="at-desc-l">Embarcação na entrada</span><button class="c-link" type="button" id="at-troca-x">Remover</button></div>
+              <div class="ct-grid">
+                <label class="c-f"><span>Valor da embarcação (R$)</span><input type="number" id="ct-troca" min="0" step="1000"></label>
+                <label class="c-f ct-w"><span>Descritivo da embarcação</span><textarea id="ct-troca-desc" rows="3" maxlength="400" placeholder="Marca, modelo, ano, motor, estado e o que acompanha"></textarea></label>
+                <label class="c-f" id="at-troca-ref" hidden><span>Valor real para revenda (R$)</span><input type="number" id="ct-troca-aval" min="0" step="1000"></label>
+              </div>
+              <button class="at-desc-add at-troca-ref-bt" type="button" id="at-troca-ref-bt" aria-expanded="false">ref.</button>
+              <p class="c-hint at-troca-int" id="at-troca-int" hidden></p>
+            </div>
           </div>
           <p class="c-hint at-pg-res" id="ct-saldo"></p>
         </div>
@@ -3315,7 +3358,7 @@ window.esPdfTxt = function (doc, partes, x, y, hh, cor, ali) {   // texto com o 
     return { sc, r, lines, tabela, desconto, final, net, ipi, ipiV, tx, ic, icmsCred, icmsAdj, credBase, credRate, aliq: aliqV, fed: tx.total, custo, custoItens, hypC, hypOn: cfg.hyp, impostos, resultado, pv, custoVar, rate: tx.rate,
       margem: final > 0 ? resultado / final : null,
       equilibrio: solve(0), precoAlvo: solve(ma), ma, minR: at.minR, piso: solve(at.minR), solveM: solve, p16: solve(MARGEM_VEND_MIN), p40: solve(MARGEM_VEND_MAX),
-      hypPrice: hypAdd(), at };
+      hypPrice: hypAdd(), at, resultAt };
   }
 
   // Estudo de um atendimento na Precificação: fica só neste aparelho. Não é gravado na planilha nem trocado pela
@@ -3491,6 +3534,7 @@ window.esPdfTxt = function (doc, partes, x, y, hh, cor, ali) {   // texto com o 
     setText("v-imp", money(vr.impostos));
     setText("v-res", money(vr.resultado));
     setText("v-mg", pct(vr.margem));
+    renderTrocaV(vr); renderPagV(vr);
     const mgCls = vr.resultado < 0 ? "c-neg" : (vr.margem != null && vr.margem < vr.minR ? "c-warn" : "c-pos");
     ["v-res", "v-mg"].forEach((id) => { const e = $(id); ["c-pos", "c-neg", "c-warn"].forEach((c) => e.classList.toggle(c, c === mgCls)); });
     setText("v-imp-l", "Impostos federais e ICMS");
@@ -3673,11 +3717,13 @@ window.esPdfTxt = function (doc, partes, x, y, hh, cor, ali) {   // texto com o 
     const icmsRes = (fin) => Math.max(0, aliqV * fin - cred) * (0.05 + 0.02 * 0.95);
     const ipiOn = (base) => Math.max(0, base) * ipi;
     const pv = r.pv || 0;   // marketing e pós-venda, % da venda: entram no preço como imposto e margem
-    const resAt = (base) => base - taxFed(base, sc).total - icmsRes(base + ipiOn(base)) - custo - base * pv;
+    const perda = Math.max(0, num(A.trocaDif)), perdaB = perda > 0 ? Math.round(perda / (1 + ipi) / 100) * 100 : 0;   // embarcação usada na entrada: diferença entre o valor dado ao cliente e o valor real de revenda
+    const resAt = (base) => base - taxFed(base, sc).total - icmsRes(base + ipiOn(base)) - custo - base * pv - perda;
     const priceAll = (rate, ish) => { lines.forEach((l) => { l.preco = l.fixo != null ? l.fixo : (l.custosItens ? l.custosItens.reduce((s2, c, i) => { const fx = l.fixosItens ? l.fixosItens[i] : null; return s2 + (fx != null ? fx : up100(c * (l.fator || KIT_FATOR_AVULSO) / Math.max(0.05, 1 - rate - ish - pv - l.m))); }, 0) : up100(l.custo / Math.max(0.05, 1 - rate - ish - pv - l.m))); }); return lines.reduce((s, l) => s + l.preco, 0); };
     let S = priceAll(taxFed(custo * 1.3, sc).rate, icmsRes(custo * 1.3 * (1 + ipi)) / (custo * 1.3));
     const rate = taxFed(S, sc).rate, ish = S > 0 ? icmsRes(S * (1 + ipi)) / S : 0;
     S = priceAll(rate, ish);
+    if (perdaB > 0) { lines[0].preco += perdaB; S += perdaB; }   // a diferença da troca entra no preço do casco, sem mexer no preço dos outros itens
     if (A.calcMgN) {   // margem líquida "neutra" do negócio como está: sem a margem (talvez só de padrão) dos itens de preço fixo, para ela não inflar a margem alvo
       const dsc = Math.max(0, num(A.dsc)), b0 = S - dsc, fx = lines.filter((l) => l.fixo != null && l.preco > 0), Sp = fx.reduce((t, l) => t + l.preco, 0), Cc = fx.reduce((t, l) => t + l.custo, 0), tt = b0 + ipiOn(b0);
       const Ac = tt > 0 ? (resAt(b0) + Cc - Sp * (1 - rate - ish - pv)) / tt : 0, Bc = b0 > 0 ? Sp / b0 : 0;
@@ -3698,7 +3744,7 @@ window.esPdfTxt = function (doc, partes, x, y, hh, cor, ali) {   // texto com o 
       return { S: preco, Slista: S, d: S - preco, dn, lines, ipi, mid };
     }
     if (A.soS) return { S, lines, ipi, mid };   // só o preço de tabela: dispensa a busca do desconto máximo
-    const okAt = (base) => resAt(base) >= minR * (base + ipiOn(base));
+    const okAt = (base) => resAt(base) >= minR * (base + ipiOn(base) - perda);
     let maxDesc = 0;
     if (okAt(S)) {
       let lo = custo * 0.5, hi = S;
@@ -3710,7 +3756,7 @@ window.esPdfTxt = function (doc, partes, x, y, hh, cor, ali) {   // texto com o 
     const motorPrices = ms.map(([id, it]) => [id, it, up100(motCost(id) / Math.max(0.05, 1 - rate - ish - pv - mm))]);
     const optPrice = (c) => up100(c / Math.max(0.05, 1 - rate - ish - pv - mg));
     const resultado = resAt(base);
-    return { sc, r, lines, S, desc, maxDesc, limite, base, ipi, ipiV, total, mid, motorPrices, optPrice, resultado, margem: total > 0 ? resultado / total : null, minR, custo, mg, mm };
+    return { sc, r, lines, S, desc, maxDesc, limite, base, ipi, ipiV, total, mid, motorPrices, optPrice, resultado, margem: total - perda > 0 ? resultado / (total - perda) : null, minR, custo, mg, mm, perda, perdaB };   // margem real: sobre a venda sem a diferença da troca
   }
   function atCompute() { return atPrice(st.at); }
   function atLine(host, n, val, cls) { const tr = el("tr", cls || ""); tr.append(el("td", "", n), el("td", "n", val)); host.appendChild(tr); }
@@ -3987,7 +4033,7 @@ window.esPdfTxt = function (doc, partes, x, y, hh, cor, ali) {   // texto com o 
   const ATC_KEY = "euronav-at-atual";
   const STATUS = ["Em negociação", "Fechado", "Perdido"];
   const ST_CLS = { "Em negociação": "neg", "Fechado": "fec", "Perdido": "per" };
-  const CT_FIELDS = [["nome", "ct-nome"], ["doc", "ct-doc"], ["rg", "ct-rg"], ["cep", "ct-cep"], ["end", "ct-end"], ["email", "ct-email"], ["tel", "ct-tel"], ["ano", "ct-ano"], ["entrega", "ct-entrega"], ["sinal", "ct-sinal"], ["sinalData", "ct-sinal-data"], ["parc", "ct-parc"], ["parcData", "ct-parc-data"]];
+  const CT_FIELDS = [["nome", "ct-nome"], ["doc", "ct-doc"], ["rg", "ct-rg"], ["cep", "ct-cep"], ["end", "ct-end"], ["email", "ct-email"], ["tel", "ct-tel"], ["ano", "ct-ano"], ["entrega", "ct-entrega"], ["sinal", "ct-sinal"], ["troca", "ct-troca"], ["trocaDesc", "ct-troca-desc"], ["trocaAval", "ct-troca-aval"], ["sinalData", "ct-sinal-data"], ["parc", "ct-parc"], ["juros", "ct-juros"], ["parcData", "ct-parc-data"]];
   st.ats = new Map(); st.atsLoaded = false; st.acol = null; st.atId = null;
   try { st.atId = localStorage.getItem(ATC_KEY) || null; } catch (e) {}
   const atPending = new Set();
@@ -3996,7 +4042,7 @@ window.esPdfTxt = function (doc, partes, x, y, hh, cor, ali) {   // texto com o 
   const dataBR = (iso) => { const d = new Date(iso); return isNaN(d.getTime()) ? "" : d.toLocaleDateString("pt-BR"); };
   function atCur() { return st.atId ? st.ats.get(st.atId) || null : null; }
   function setAtId(id) { st.atId = id || null; try { if (id) localStorage.setItem(ATC_KEY, id); else localStorage.removeItem(ATC_KEY); } catch (e) {} }
-  function atConfig() { return { motor: st.at.motor || "", kits: Object.assign({}, st.at.kits), kitItens: JSON.parse(JSON.stringify(st.at.kitItens || {})), hyp: !!st.at.hyp, gps: !!st.at.gps, semKit: !!st.at.semKit, nb: String(st.at.nb || ""), desc: num(st.at.desc), descLib: num(st.at.descLib), corEst: atCores().est, corPiso: atCores().piso, corListra: atCores().listra, corCapota: atCores().cap, corTubo: st.at.corTubo || "gelo" }; }
+  function atConfig() { return { motor: st.at.motor || "", kits: Object.assign({}, st.at.kits), kitItens: JSON.parse(JSON.stringify(st.at.kitItens || {})), hyp: !!st.at.hyp, gps: !!st.at.gps, semKit: !!st.at.semKit, nb: String(st.at.nb || ""), desc: num(st.at.desc), descLib: num(st.at.descLib), trocaDif: Math.max(0, num(st.at.trocaDif)), corEst: atCores().est, corPiso: atCores().piso, corListra: atCores().listra, corCapota: atCores().cap, corTubo: st.at.corTubo || "gelo" }; }
   function atWrite(id, fn) { atPending.add(id); return enqueue("a:" + id, fn).then((ok) => { atPending.delete(id); return ok; }); }
   function atPersist() {
     const id = st.atId; if (!id || !atCur() || !st.acol || !st.canWrite) return;
@@ -4042,6 +4088,7 @@ window.esPdfTxt = function (doc, partes, x, y, hh, cor, ali) {   // texto com o 
     });
     if ($("ct-ult72")) $("ct-ult72").checked = c.ult72 !== false;
     if ($("ct-cdi")) $("ct-cdi").checked = !!c.cdi;
+    st.trocaOpen = false; st.trocaRef = false;   // cada atendimento abre com a embarcação da entrada recolhida, salvo se já tiver valor
     ctFilled = true;
     ctInfo();
   }
@@ -4094,7 +4141,7 @@ window.esPdfTxt = function (doc, partes, x, y, hh, cor, ali) {   // texto com o 
     clearTimeout(atTimer); clearTimeout(ctTimer);
     setAtId(id);
     const c = d.config || {};
-    st.at = Object.assign(JSON.parse(JSON.stringify(AT_DEF)), { motor: c.motor || "", kits: Object.assign({}, AT_DEF.kits, c.kits || {}), kitItens: JSON.parse(JSON.stringify(c.kitItens || {})), hyp: !!c.hyp, gps: !!c.gps, semKit: !!c.semKit, nb: String(c.nb || ""), desc: num(c.desc), descLib: num(c.descLib), corEst: c.corEst || AT_DEF.corEst, corPiso: c.corPiso || AT_DEF.corPiso, corListra: c.corListra || "", corCapota: c.corCapota || AT_DEF.corCapota, corTubo: c.corTubo || "gelo"});
+    st.at = Object.assign(JSON.parse(JSON.stringify(AT_DEF)), { motor: c.motor || "", kits: Object.assign({}, AT_DEF.kits, c.kits || {}), kitItens: JSON.parse(JSON.stringify(c.kitItens || {})), hyp: !!c.hyp, gps: !!c.gps, semKit: !!c.semKit, nb: String(c.nb || ""), desc: num(c.desc), descLib: num(c.descLib), trocaDif: Math.max(0, num(c.trocaDif)), corEst: c.corEst || AT_DEF.corEst, corPiso: c.corPiso || AT_DEF.corPiso, corListra: c.corListra || "", corCapota: c.corCapota || AT_DEF.corCapota, corTubo: c.corTubo || "gelo"});
     try { localStorage.setItem(AT_KEY, JSON.stringify(st.at)); } catch (e) {}
     // contato vindo do configurador público: na primeira abertura, a configuração montada pelo cliente entra no orçamento
     if (d.onlinePend && d.linkCfg && st.canWrite && st.acol) {
@@ -4139,7 +4186,7 @@ window.esPdfTxt = function (doc, partes, x, y, hh, cor, ali) {   // texto com o 
   function comAt(A, id, fn) { const a0 = st.at, i0 = st.atId; st.at = A; st.atId = id; try { return fn(); } finally { st.at = a0; st.atId = i0; } }   // troca o atendimento só durante uma conta síncrona
   function atDeDoc(d) {   // a mesma montagem do atOpen, sem mexer na tela
     const c = (d && d.config) || {};
-    return Object.assign(JSON.parse(JSON.stringify(AT_DEF)), { motor: c.motor || "", kits: Object.assign({}, AT_DEF.kits, c.kits || {}), kitItens: JSON.parse(JSON.stringify(c.kitItens || {})), hyp: !!c.hyp, gps: !!c.gps, semKit: !!c.semKit, nb: String(c.nb || ""), desc: num(c.desc), descLib: num(c.descLib), corEst: c.corEst || AT_DEF.corEst, corPiso: c.corPiso || AT_DEF.corPiso, corListra: c.corListra || "", corCapota: c.corCapota || AT_DEF.corCapota, corTubo: c.corTubo || "gelo" });
+    return Object.assign(JSON.parse(JSON.stringify(AT_DEF)), { motor: c.motor || "", kits: Object.assign({}, AT_DEF.kits, c.kits || {}), kitItens: JSON.parse(JSON.stringify(c.kitItens || {})), hyp: !!c.hyp, gps: !!c.gps, semKit: !!c.semKit, nb: String(c.nb || ""), desc: num(c.desc), descLib: num(c.descLib), trocaDif: Math.max(0, num(c.trocaDif)), corEst: c.corEst || AT_DEF.corEst, corPiso: c.corPiso || AT_DEF.corPiso, corListra: c.corListra || "", corCapota: c.corCapota || AT_DEF.corCapota, corTubo: c.corTubo || "gelo" });
   }
   const histTrim = (h) => { while (h.length > HIST_MAX) h.splice(1, 1); return h; };   // guarda a versão original e as mais recentes
   const patchTotais = (q) => (q ? { total: Math.round(q.total), desconto: Math.round(q.desc), subtotal: Math.round(q.S), resultado: Math.round(q.resultado), margem: q.margem == null ? null : Math.round(q.margem * 10000) / 10000 } : {});
@@ -4553,22 +4600,30 @@ window.esPdfTxt = function (doc, partes, x, y, hh, cor, ali) {   // texto com o 
   }
   function ctPlan(q, f) {
     const total = Math.round(q.total * 100) / 100;
-    const sinal = Math.min(total, Math.max(0, num(f.sinal)));
+    const troca = Math.min(total, Math.max(0, Math.round(num(f.troca) * 100) / 100));   // embarcação do cliente recebida como parte da entrada
+    const dinheiro = Math.min(Math.round((total - troca) * 100) / 100, Math.max(0, num(f.sinal)));
+    const sinal = Math.round((troca + dinheiro) * 100) / 100;
     const saldo = Math.round((total - sinal) * 100) / 100;
-    const n = saldo > 0 ? Math.min(12, Math.max(1, Math.round(num(f.parc)) || 1)) : 0;
-    const parcelas = [];
+    const n = saldo > 0 ? Math.min(36, Math.max(1, Math.round(num(f.parc)) || 1)) : 0;
+    const parcelas = [], juros = n ? Math.max(0, num(f.juros)) / 100 : 0;   // juros ao mês: parcelas iguais (tabela Price) sobre o saldo
     if (n) {
-      const base = Math.floor(saldo / n * 100) / 100;
+      const base = juros > 0 ? Math.round(saldo * juros / (1 - Math.pow(1 + juros, -n)) * 100) / 100 : Math.floor(saldo / n * 100) / 100;
       const d0 = f.parcData ? new Date(f.parcData + "T12:00:00") : null;
       for (let i = 0; i < n; i++) {
-        const v = i === n - 1 ? Math.round((saldo - base * (n - 1)) * 100) / 100 : base;
+        const v = juros > 0 ? base : (i === n - 1 ? Math.round((saldo - base * (n - 1)) * 100) / 100 : base);
         let venc = "";
         if (i === n - 1 && f.ult72) venc = "72 (setenta e duas) horas antes da entrega da embarcação";
         else if (d0) { const d = new Date(d0); d.setMonth(d.getMonth() + i); venc = d.toLocaleDateString("pt-BR"); }
         parcelas.push({ v, venc });
       }
     }
-    return { total, sinal, saldo, parcelas };
+    return { total, sinal, saldo, parcelas, juros, totalParc: Math.round(parcelas.reduce((a, x) => a + x.v, 0) * 100) / 100, troca, dinheiro, trocaDesc: troca > 0 ? String(f.trocaDesc || "").trim() : "" };
+  }
+  // Texto da entrada quando há embarcação do cliente: o valor dela e o descritivo vão para a proposta. A avaliação interna nunca entra aqui.
+  function trocaTxt(P) {
+    if (!(P.troca > 0)) return "";
+    const d = P.trocaDesc ? " (" + P.trocaDesc.replace(/[.\s]+$/, "") + ")" : "";
+    return P.dinheiro > 0 ? m2(P.dinheiro) + " em dinheiro e " + m2(P.troca) + " na embarcação do cliente" + d : "com a entrega da embarcação do cliente" + d;
   }
   function buildPdf(q, f, logo) {
     const doc = new window.jspdf.jsPDF({ unit: "mm", format: "a4" });
@@ -4648,9 +4703,14 @@ window.esPdfTxt = function (doc, partes, x, y, hh, cor, ali) {   // texto com o 
 
     head("Do pagamento");
     para([["CLÁUSULA 2ª. ", true], ["O preço certo e ajustado para esta venda é de ", false], [mExt(P.total), true], [", já incluídos os tributos incidentes, com o IPI destacado na nota fiscal, a ser pago pelo COMPRADOR à VENDEDORA da seguinte forma:", false]]);
+    if (P.troca > 0) {
+      para([["2.1. ", true], ["Como sinal e princípio de pagamento, a quantia de ", false], [mExt(P.sinal), true], [", assim composta:", false]], { indent: 6, after: 1 });
+      if (P.dinheiro > 0) para([["a) ", true], [mExt(P.dinheiro), true], [", por transferência eletrônica via PIX para a chave CNPJ 65.014.928/0001-70, de titularidade da VENDEDORA, com vencimento em " + (dBR(f.sinalData) || "data a combinar") + ";", false]], { indent: 12, after: 1 });
+      para([[(P.dinheiro > 0 ? "b) " : "a) "), true], [mExt(P.troca), true], [", mediante a entrega à VENDEDORA, em dação em pagamento, da embarcação de propriedade do COMPRADOR" + (P.trocaDesc ? ", assim descrita: " + P.trocaDesc.replace(/[.\s]+$/, "") : "") + ". O COMPRADOR declara que a embarcação é de sua propriedade e está livre e desembaraçada de ônus, dívidas, multas e gravames, e obriga-se a entregá-la com a documentação regular e a transferir a propriedade à VENDEDORA ou a quem ela indicar. A data e as condições de entrega dessa embarcação serão combinadas por escrito entre as partes.", false]], { indent: 12 });
+    } else
     para([["2.1. ", true], ["Como sinal e princípio de pagamento, a quantia de ", false], [mExt(P.sinal), true], [", por transferência eletrônica via PIX para a chave CNPJ 65.014.928/0001-70, de titularidade da VENDEDORA, com vencimento em " + (dBR(f.sinalData) || "data a combinar") + ".", false]], { indent: 6 });
     if (P.parcelas.length) {
-      para([["2.2. ", true], ["O saldo de ", false], [mExt(P.saldo), true], [", em " + P.parcelas.length + (P.parcelas.length === 1 ? " parcela" : " parcelas") + ", por boleto bancário ou PIX, a saber:", false]], { indent: 6, after: 1 });
+      para([["2.2. ", true], ["O saldo de ", false], [mExt(P.saldo), true], [(P.juros > 0 ? ", acrescido de juros de " + (P.juros * 100).toLocaleString("pt-BR", { maximumFractionDigits: 2 }) + "% ao mês" + "," : ",") + " em " + P.parcelas.length + (P.parcelas.length === 1 ? " parcela" : " parcelas") + (P.juros > 0 ? " iguais" : "") + ", por boleto bancário ou PIX, a saber:", false]], { indent: 6, after: 1 });
       P.parcelas.forEach((p, i) => para((i + 1) + "ª parcela: " + m2(p.v) + ", com vencimento " + (/^\d/.test(p.venc) && p.venc.indexOf("/") > 0 ? "em " + p.venc : (p.venc || "a combinar")) + ".", { indent: 12, after: 0.6, justify: false }));
       y += 1.6;
     }
@@ -4714,7 +4774,7 @@ window.esPdfTxt = function (doc, partes, x, y, hh, cor, ali) {   // texto com o 
     const hoje = new Date();
     return { nome: g("ct-nome"), doc: g("ct-doc"), rg: g("ct-rg"), end: g("ct-end"), email: g("ct-email"), tel: g("ct-tel"), ano: g("ct-ano"),
       entrega: g("ct-entrega"), entregaTxt: ent.length === 2 ? MESES[num(ent[1]) - 1].toUpperCase() + " de " + ent[0] : "",
-      sinal: num(g("ct-sinal")), sinalData: g("ct-sinal-data"), parc: num(g("ct-parc")), parcData: g("ct-parc-data"), ult72: $("ct-ult72").checked,
+      sinal: num(g("ct-sinal")), troca: num(g("ct-troca")), trocaDesc: g("ct-troca-desc").replace(/\s+/g, " "), trocaAval: num(g("ct-troca-aval")), sinalData: g("ct-sinal-data"), parc: num(g("ct-parc")), juros: Math.max(0, num(g("ct-juros").replace(",", "."))), parcData: g("ct-parc-data"), ult72: $("ct-ult72").checked,
       cdi: !!($("ct-cdi") && $("ct-cdi").checked), rep: "Romero Paes Barretto Mafra", repQ: "sócio administrador", repCpf: "",
       hojeTxt: hoje.getDate() + " de " + MESES[hoje.getMonth()] + " de " + hoje.getFullYear(),
       numero: "ES-" + hoje.getFullYear() + String(hoje.getMonth() + 1).padStart(2, "0") + String(hoje.getDate()).padStart(2, "0") + "-" + String(hoje.getHours()).padStart(2, "0") + String(hoje.getMinutes()).padStart(2, "0") };
@@ -4741,22 +4801,27 @@ window.esPdfTxt = function (doc, partes, x, y, hh, cor, ali) {   // texto com o 
     const q = atCompute(); if (!q || !$("ct-saldo")) return;
     const P = ctPlan(q, ctRead());
     const f = ctRead();
+    { const tAb = !!st.trocaOpen || P.troca > 0 || !!f.trocaDesc || f.trocaAval > 0, ad = $("at-troca-add");
+      if (ad) { ad.hidden = tAb; $("at-troca-ed").hidden = !tAb; setText("ct-sinal-l", P.troca > 0 ? "Entrada em dinheiro (R$)" : "Entrada (R$)");
+        const rAb = !!st.trocaRef, rb = $("at-troca-ref-bt"); $("at-troca-ref").hidden = !rAb; rb.setAttribute("aria-expanded", rAb ? "true" : "false");
+        const ti = $("at-troca-int"), dif = Math.round((P.troca - f.trocaAval) * 100) / 100; ti.hidden = !(rAb && P.troca > 0 && f.trocaAval > 0);
+        ti.textContent = dif > 0 ? "Uso interno: aceita por " + m2(P.troca) + ", valor real de " + m2(f.trocaAval) + ". A diferença de " + m2(dif) + " já está somada ao preço do barco. Margem real desta venda: " + pct(q.margem) + "." : "Uso interno: valor real de " + m2(f.trocaAval) + ", sem diferença a somar ao preço."; } }
     const sl = $("at-sinal-sl");
     if (sl) { const pc = P.total > 0 ? Math.round(P.sinal / P.total * 100) : 0; setText("at-sinal-pct", pc + "%"); if (document.activeElement !== sl) sl.value = String(pc); }
     let aviso = "";
-    if (!f.cdi && f.entrega) {
+    if (!f.cdi && f.entrega && !(P.juros > 0)) {
       const [ay, am] = f.entrega.split("-").map(Number); const fim = new Date(ay, am, 0, 23, 59);
       const depois = P.parcelas.some((p) => { const m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(p.venc || ""); return m && new Date(+m[3], +m[2] - 1, +m[1]) > fim; });
       if (depois) aviso = " Há parcelas depois do mês de entrega: marque o reajuste pelo CDI + 1% ao mês.";
     }
-    $("ct-saldo").textContent = P.saldo <= 0 && P.sinal > 0 ? "Valor total: " + m2(P.total) + ", pago integralmente na entrada." : "Valor total: " + m2(P.total) + ". Entrada de " + m2(P.sinal) + (P.total > 0 ? " (" + Math.round(P.sinal / P.total * 100) + "%)" : "") + " e saldo de " + m2(P.saldo) + (P.parcelas.length ? " em " + P.parcelas.length + (P.parcelas.length === 1 ? " parcela de " : " parcelas de ") + m2(P.parcelas[0].v) + "." : ".") + (f.cdi ? " Parcelas depois da entrega com CDI + 1% ao mês." : " Sem juros, com pagamento até a entrega.");
+    $("ct-saldo").textContent = P.saldo <= 0 && P.sinal > 0 ? "Valor total: " + m2(P.total) + ", pago integralmente na entrada" + (P.troca > 0 ? ", sendo " + trocaTxt(P).replace(/^com a entrega da/, "toda na") : "") + "." : "Valor total: " + m2(P.total) + ". Entrada de " + m2(P.sinal) + (P.total > 0 ? " (" + Math.round(P.sinal / P.total * 100) + "%)" : "") + (P.troca > 0 ? ", sendo " + trocaTxt(P).replace(/^com a entrega da/, "toda na") + "," : "") + " e saldo de " + m2(P.saldo) + (P.parcelas.length ? " em " + P.parcelas.length + (P.parcelas.length === 1 ? " parcela de " : " parcelas de ") + m2(P.parcelas[0].v) + "." : ".") + (P.juros > 0 ? " Com juros de " + (P.juros * 100).toLocaleString("pt-BR", { maximumFractionDigits: 2 }) + "% ao mês" + ": o cliente paga " + m2(P.totalParc) + " nas parcelas, valor presente de " + m2(P.saldo) + "." : "") + (f.cdi ? " Parcelas depois da entrega com CDI + 1% ao mês." : (P.juros > 0 ? "" : " Sem juros, com pagamento até a entrega."));
     setText("ct-aviso", aviso.trim());
   }
   async function ctGerar() {
     const msg = $("ct-msg"), btn = $("ct-gerar"); const q = atCompute(); const f = ctRead();
     const falta = [];
     if (!f.nome) falta.push("nome do comprador"); if (!f.doc) falta.push("CPF ou CNPJ"); if (!f.end) falta.push("endereço");
-    if (!f.entregaTxt) falta.push("mês de entrega"); if (!f.sinalData) falta.push("vencimento da entrada"); if (!f.rep) falta.push("representante da Euronav");
+    if (!f.entregaTxt) falta.push("mês de entrega"); if (!f.sinalData && !(f.troca > 0 && !(f.sinal > 0))) falta.push("vencimento da entrada"); if (f.troca > 0 && !f.trocaDesc) falta.push("descritivo da embarcação da entrada"); if (!f.rep) falta.push("representante da Euronav");
     if (q && ctPlan(q, f).parcelas.length > (f.ult72 ? 1 : 0) && !f.parcData) falta.push("vencimento da 1ª parcela");
     if (!q) { msg.textContent = "Os custos ainda não carregaram. Tente de novo em instantes."; return; }
     if (falta.length) { msg.textContent = "Falta preencher: " + falta.join(", ") + "."; return; }
@@ -4785,16 +4850,21 @@ window.esPdfTxt = function (doc, partes, x, y, hh, cor, ali) {   // texto com o 
     $("ct-ano").value = String(new Date().getFullYear() + 1);
     $("at-fechar").addEventListener("click", () => {
       const q = atCompute(); const sec = $("at-contrato"); sec.hidden = false;
-      if (q && !$("ct-sinal").value) $("ct-sinal").value = String(Math.round(q.total * 0.3 / 1000) * 1000);
+      if (q && !$("ct-sinal").value && !(num($("ct-troca").value) > 0)) $("ct-sinal").value = String(Math.round(q.total * 0.3 / 1000) * 1000);
       ctInfo(); sec.scrollIntoView({ behavior: "smooth", block: "start" });
     });
     $("ct-fechar").addEventListener("click", () => { $("at-contrato").hidden = true; });
-    ["ct-sinal", "ct-parc", "ct-parc-data", "ct-ult72", "ct-cdi", "ct-entrega"].forEach((id) => $(id).addEventListener("input", ctInfo));
+    ["ct-sinal", "ct-parc", "ct-juros", "ct-parc-data", "ct-ult72", "ct-cdi", "ct-entrega", "ct-troca", "ct-troca-desc", "ct-troca-aval"].forEach((id) => $(id).addEventListener("input", ctInfo));
+    const trocaSync = () => { const tv = num($("ct-troca").value), av = num($("ct-troca-aval").value), d = av > 0 ? Math.max(0, Math.round(tv - av)) : 0; if (Math.max(0, num(st.at.trocaDif)) !== d) { st.at.trocaDif = d; atSave(); renderAtend(); } };   // valor para o cliente menos valor real: sobe o preço do barco e sai da margem
+    ["ct-troca", "ct-troca-aval"].forEach((id) => $(id).addEventListener("input", trocaSync));
+    $("at-troca-add").addEventListener("click", () => { st.trocaOpen = true; ctInfo(); $("ct-troca").focus(); });
+    $("at-troca-ref-bt").addEventListener("click", () => { st.trocaRef = !st.trocaRef; ctInfo(); if (st.trocaRef) $("ct-troca-aval").focus(); });
+    $("at-troca-x").addEventListener("click", () => { st.trocaOpen = false; st.trocaRef = false; ["ct-troca", "ct-troca-desc", "ct-troca-aval"].forEach((id) => { const e = $(id); e.value = ""; e.dispatchEvent(new Event("input", { bubbles: true })); }); });
     $("ct-gerar").addEventListener("click", ctGerar);
     $("at-sinal-sl").addEventListener("input", (ev) => {
       const q = atCompute(); if (!q) return; const pc = num(ev.target.value);
       const v = pc >= 100 ? Math.round(q.total * 100) / 100 : Math.round(q.total * pc / 100 / 1000) * 1000;
-      const e = $("ct-sinal"); e.value = v > 0 ? String(v) : ""; setText("at-sinal-pct", pc + "%");
+      const e = $("ct-sinal"), vd = Math.max(0, Math.round((v - Math.min(q.total, Math.max(0, num($("ct-troca").value)))) * 100) / 100); e.value = vd > 0 ? String(vd) : ""; setText("at-sinal-pct", pc + "%");   // o controle define a entrada total; o campo guarda só a parte em dinheiro
       e.dispatchEvent(new Event("input", { bubbles: true }));
     });
   }
@@ -4867,15 +4937,15 @@ window.esPdfTxt = function (doc, partes, x, y, hh, cor, ali) {   // texto com o 
     const ent = String(($("ct-entrega") && $("ct-entrega").value) || "").split("-");
     let pagamento = "Sem juros, com pagamento até a entrega.";
     const P0 = ctPlan(q, f);
-    if (P0.sinal > 0 && P0.saldo <= 0) pagamento = "Pagamento integral de " + m2(P0.total) + ".";
+    if (P0.sinal > 0 && P0.saldo <= 0) pagamento = "Pagamento integral de " + m2(P0.total) + (P0.troca > 0 ? (P0.dinheiro > 0 ? ", sendo " : ", ") + trocaTxt(P0) : "") + ".";
     else {
       const P = P0, pc = P.total > 0 ? Math.round(P.sinal / P.total * 100) : 0;
-      let t = P.sinal > 0 ? "Entrada de " + m2(P.sinal) + " (" + pc + "% do valor)." : "";
+      let t = P.sinal > 0 ? "Entrada de " + m2(P.sinal) + " (" + pc + "% do valor)" + (P.troca > 0 ? (P.dinheiro > 0 ? ": " : ", ") + trocaTxt(P) : "") + "." : "";
       if (P.parcelas.length) {
         const n = P.parcelas.length, iguais = P.parcelas.every((x) => Math.abs(x.v - P.parcelas[0].v) < 1);
-        t += (P.sinal > 0 ? " Saldo de " + m2(P.saldo) : "Valor total") + " em " + n + (n === 1 ? " parcela" : " parcelas") + (iguais ? " de " + m2(P.parcelas[0].v) : "") + (f.ult72 ? ", com a última 72 horas antes da entrega" : "") + ".";
+        t += (P.sinal > 0 ? " Saldo de " + m2(P.saldo) : "Valor total") + " em " + n + (n === 1 ? " parcela" : " parcelas") + (iguais ? " de " + m2(P.parcelas[0].v) : "") + (f.ult72 ? ", com a última 72 horas antes da entrega" : "") + (P.juros > 0 ? ", já com juros de " + (P.juros * 100).toLocaleString("pt-BR", { maximumFractionDigits: 2 }) + "% ao mês" : "") + ".";
       }
-      pagamento = t.trim() + " Sem juros, com pagamento até a entrega.";
+      pagamento = t.trim() + (P.juros > 0 ? "" : " Sem juros, com pagamento até a entrega.");
     }
     if (f.cdi) pagamento += " Parcelas depois da entrega com reajuste pelo CDI + 1% ao mês.";
     return {
@@ -5137,7 +5207,7 @@ window.esPdfTxt = function (doc, partes, x, y, hh, cor, ali) {   // texto com o 
   function propRetrato(q, d, cur) {
     const f = ctRead(), P0 = ctPlan(q, f), v = st.v || {}, kits = {}; ["conforto", "lazer", "fundeio"].forEach((k) => { kits[k] = listaProposta(kitItens(k)); });
     const hj = d.hoje, em = hj.getFullYear() + "-" + String(hj.getMonth() + 1).padStart(2, "0") + "-" + String(hj.getDate()).padStart(2, "0");
-    return { n: d.numero, em, cl: d.cliente, cn: d.cnpj || "", co: d.contato || "", rep: d.rep || "", ent: d.entrega, pl: { r: P0.total > 0 ? Math.round(P0.sinal / P0.total * 10000) / 10000 : 0, n: P0.parcelas.length, u: !!f.ult72, c: !!f.cdi }, bas: listaProposta(kitItens("basico")), kits, ser: serieArr(), ncm: ncmBarco(), ct: { i: String(v.contatoInsta || ""), t: String(v.contatoTel || ""), e: String(v.contatoEmail || ""), s: String(v.contatoSite || "") }, sk: !!(st.at && st.at.semKit) };
+    return { n: d.numero, em, cl: d.cliente, cn: d.cnpj || "", co: d.contato || "", rep: d.rep || "", ent: d.entrega, pl: Object.assign({ r: P0.total > 0 ? Math.round(P0.sinal / P0.total * 10000) / 10000 : 0, n: P0.parcelas.length, u: !!f.ult72, c: !!f.cdi }, P0.troca > 0 ? { tv: P0.troca, td: P0.trocaDesc } : {}, P0.juros > 0 ? { j: P0.juros } : {}), bas: listaProposta(kitItens("basico")), kits, ser: serieArr(), ncm: ncmBarco(), ct: { i: String(v.contatoInsta || ""), t: String(v.contatoTel || ""), e: String(v.contatoEmail || ""), s: String(v.contatoSite || "") }, sk: !!(st.at && st.at.semKit) };
   }
   async function propGerar() {
     const msg = $("at-pdf-msg"), btn = $("at-pdf");
@@ -5168,7 +5238,7 @@ window.esPdfTxt = function (doc, partes, x, y, hh, cor, ali) {   // texto com o 
       let dl = null; try { dl = window.claude && window.claude.use ? await window.claude.use("downloads") : null; } catch (e) { dl = null; }
       if (!dl) { msg.textContent = "Não foi possível salvar o arquivo. Tente de novo."; return; }
       await dl.save({ filename: "Proposta Euro Sette - " + String(d.cliente).replace(/[^\p{L}\p{N} ]/gu, "").slice(0, 60) + ".pdf", data: blob });
-      msg.textContent = "Proposta " + d.numero + " salva." + (d.imgs.proa || d.imgs.popa ? "" : " Sem as imagens 3D: não foi possível gerá-las neste aparelho.") + " Modelo v114 (26/11), " + d.paginas + " páginas.";
+      msg.textContent = "Proposta " + d.numero + " salva." + (d.imgs.proa || d.imgs.popa ? "" : " Sem as imagens 3D: não foi possível gerá-las neste aparelho.") + " Modelo v117 (02/12), " + d.paginas + " páginas.";
       const id = st.atId, at = st.ats.get(id);
       if (id && at && st.acol && st.canWrite) {
         const patch = { ultimaProposta: { numero: d.numero, em: nowIso(), total: Math.round(q.total) }, atualizadoEm: nowIso() };
@@ -7031,7 +7101,7 @@ realOk = true; barco.visible = false; real.visible = true; chao.position.y = -1.
     const A = (mi, mk) => {
       const kits = {}; ["conforto", "lazer", "fundeio"].forEach((k, i) => { if ((mk >> i) & 1) kits[k] = true; });
       const ids = []; if (((mk >> 3) & 1) && idCap) ids.push(idCap); if (((mk >> 4) & 1) && idCar) ids.push(idCar);
-      return { motor: ms[mi][0], kits, kitItens: ids.length ? { extras: ids } : {}, hyp: !!((mk >> 5) & 1), gps: !!((mk >> 6) & 1), desc: 0, soS: true, mg0, d0, s0, dn0 };
+      return { motor: ms[mi][0], kits, kitItens: ids.length ? { extras: ids } : {}, hyp: !!((mk >> 5) & 1), gps: !!((mk >> 6) & 1), desc: 0, soS: true, mg0, d0, s0, dn0, trocaDif: Math.max(0, num(AT.trocaDif)) };
     };
     const M = ms.length, N = 1 << ORC_N, tab = new Array(M * N), dtab = new Array(M * N);
     atMemo = { sc: vScen(), r: compute(vScen()) };
@@ -7360,6 +7430,83 @@ realOk = true; barco.visible = false; real.visible = true; chao.position.y = -1.
     setText("pv-s-st", window.EURONAV_PRECO.tem() ? "Senha definida. No modo vendas, a aba Precificação aparece e pede essa senha." : "Sem senha definida: a aba Precificação não aparece no modo vendas.");
     $("pv-s-rem").hidden = !window.EURONAV_PRECO.tem();
   }
+  // Estudo da embarcação usada na entrada: dois valores, o do cliente (proposta e nota) e o real (revenda). Fica só neste aparelho até ser aplicado ao atendimento.
+  st.pvTroca = { cli: "", real: "" };
+  function renderTrocaV(vr) {
+    const host = $("v-tr-lines"); if (!host) return; host.replaceChildren(); if (!st.pvTroca) st.pvTroca = { cli: "", real: "" };
+    const ci = $("v-tr-cli"), ri = $("v-tr-real"); if (document.activeElement !== ci) ci.value = st.pvTroca.cli; if (document.activeElement !== ri) ri.value = st.pvTroca.real;
+    $("v-tr-row").hidden = !st.pvAt;
+    const cli = Math.max(0, num(st.pvTroca.cli)), real = Math.max(0, num(st.pvTroca.real)); if (!vr || !(cli > 0) || !(real > 0)) return;
+    const dif = Math.max(0, cli - real), difB = dif > 0 ? Math.round(dif / (1 + vr.ipi) / 100) * 100 : 0, finCli = vr.final + difB * (1 + vr.ipi);
+    const resCli = vr.resultAt(finCli) - dif, mgReal = vr.final > 0 ? resCli / vr.final : null;
+    atLine(host, "Venda real (preço de fechamento)", money(vr.final) + " · margem " + pct(vr.margem));
+    atLine(host, "Diferença dada na troca", money(dif));
+    atLine(host, "Venda na proposta e na nota fiscal", money(finCli), "sub");
+    atLine(host, "Entrada com a embarcação", "− " + money(Math.min(cli, finCli)));
+    atLine(host, "Saldo a pagar pelo cliente", money(Math.max(0, finCli - cli)), "sub");
+    atLine(host, "Impostos e custos de venda a mais", money(vr.resultado - resCli));
+    atLine(host, "Resultado real", money(resCli));
+    atLine(host, "Margem real (sobre a venda real)", pct(mgReal), "sub");
+    if (real > cli) setText("v-tr-msg", "O valor real está acima do valor para o cliente: não há diferença a somar ao preço.");
+    else if (mgReal != null && mgReal < vr.minR) setText("v-tr-msg", "A margem real fica abaixo do resultado mínimo de " + pct(vr.minR) + ".");
+    else if (/abaixo do resultado|acima do valor/.test($("v-tr-msg").textContent)) setText("v-tr-msg", "");
+  }
+  // Simulador de parcelas com juros (tabela Price). Fica só neste aparelho até ser aplicado ao atendimento.
+  st.pvPag = { modo: "parcela", ent: "", j: "", n: "", p: "" };
+  function pagCalc(vr) {
+    if (!st.pvPag) st.pvPag = { modo: "parcela", ent: "", j: "", n: "", p: "" };
+    const T = st.pvTroca || {}, G = st.pvPag, cli = Math.max(0, num(T.cli)), real0 = Math.max(0, num(T.real)), real = real0 > 0 ? real0 : cli;
+    const dif = real0 > 0 ? Math.max(0, cli - real0) : 0, difB = dif > 0 ? Math.round(dif / (1 + vr.ipi) / 100) * 100 : 0, finCli = vr.final + difB * (1 + vr.ipi);
+    const ent = Math.max(0, num(G.ent)), j = Math.max(0, num(String(G.j).replace(",", "."))) / 100, n = Math.min(36, Math.max(0, Math.round(num(G.n)))), vp = G.modo === "vp";
+    const fator = n ? (j > 0 ? (1 - Math.pow(1 + j, -n)) / j : n) : 0;   // valor presente de n parcelas de R$ 1
+    const saldo = Math.max(0, finCli - Math.min(cli, finCli) - ent), parc = vp ? Math.max(0, num(G.p)) : (fator > 0 ? Math.round(saldo / fator * 100) / 100 : 0), pv = vp ? parc * fator : saldo;
+    const R = ent + pv + Math.min(real, finCli), res = vr.resultAt(R + difB * (1 + vr.ipi)) - dif;   // R: o que a Euronav recebe de fato, a valor presente, com a embarcação pelo valor real
+    return { cli, real, dif, finCli, ent, j, n, vp, parc, pv, saldo, totalParc: parc * n, R, res, mg: R > 0 ? res / R : null, ok: n >= 1 && (!vp || parc > 0) };
+  }
+  function renderPagV(vr) {
+    const host = $("v-pj-lines"); if (!host) return; host.replaceChildren();
+    if (!st.pvPag) st.pvPag = { modo: "parcela", ent: "", j: "", n: "", p: "" };
+    const G = st.pvPag, a = document.activeElement;
+    [["v-pj-ent", "ent"], ["v-pj-j", "j"], ["v-pj-n", "n"], ["v-pj-p", "p"]].forEach(([el2, k]) => { const e = $(el2); if (e !== a) e.value = G[k]; });
+    $("v-pj-modo").value = G.modo; $("v-pj-p-l").hidden = G.modo !== "vp"; $("v-pj-row").hidden = !st.pvAt;
+    if (!vr) return; const c = pagCalc(vr); if (!c.ok) return;
+    const jt = (c.j * 100).toLocaleString("pt-BR", { maximumFractionDigits: 2 }) + "% ao mês";
+    atLine(host, "Venda na proposta e na nota fiscal", money(c.finCli), "sub");
+    if (c.ent > 0) atLine(host, "Entrada em dinheiro", "− " + money(c.ent));
+    if (c.cli > 0) atLine(host, "Entrada com a embarcação", "− " + money(Math.min(c.cli, c.finCli)));
+    atLine(host, "Saldo a parcelar", money(c.saldo), "sub");
+    atLine(host, c.n + (c.n === 1 ? " parcela de" : " parcelas de"), m2(c.parc) + (c.j > 0 ? " · juros de " + jt : " · sem juros"));
+    atLine(host, "Total das parcelas (o que o cliente paga)", money(c.totalParc));
+    atLine(host, "Valor presente das parcelas", money(c.pv), "sub");
+    if (c.vp) { const sobra = c.pv - c.saldo; atLine(host, sobra >= 0 ? "Sobra sobre o saldo, a valor presente" : "Falta para cobrir o saldo, a valor presente", money(Math.abs(sobra))); }
+    else if (c.j > 0) atLine(host, "Juros recebidos nas parcelas", money(c.totalParc - c.pv));
+    atLine(host, "Valor presente real da venda" + (c.cli > 0 ? " (embarcação pelo valor real)" : ""), money(c.R));
+    atLine(host, "Resultado real", money(c.res));
+    atLine(host, "Margem real (sobre o valor presente)", pct(c.mg), "sub");
+    const m = $("v-pj-msg"), auto = /resultado mínimo|^$/.test(m.textContent);
+    if (auto) setText("v-pj-msg", c.mg != null && c.mg < vr.minR ? "A margem real fica abaixo do resultado mínimo de " + pct(vr.minR) + "." : "");
+  }
+  function pvPagAplicar() {
+    const id = st.pvAt, d = id ? st.ats.get(id) : null, vr = vendaCompute(); if (!d || !vr) return;
+    const c = pagCalc(vr); if (!c.ok) { setText("v-pj-msg", "Preencha o número de parcelas" + (c.vp ? " e o valor da parcela." : ".")); return; }
+    if (st.atId !== id) atOpen(id);   // se o atendimento já está aberto, a tela dele é a versão mais nova: reabrir traria de volta o que ainda não foi gravado
+    const poe = (el2, v) => { const e = $(el2); e.value = v; e.dispatchEvent(new Event("input", { bubbles: true })); };
+    { const T = st.pvTroca || {}, tc = Math.max(0, num(T.cli)), trl = Math.max(0, num(T.real)); if (tc > 0 || num($("ct-troca").value) > 0) { poe("ct-troca", tc > 0 ? String(tc) : ""); poe("ct-troca-aval", trl > 0 ? String(trl) : ""); } }   // o pagamento simulado depende da embarcação na entrada: vai junto
+    poe("ct-sinal", c.ent > 0 ? String(c.ent) : ""); poe("ct-parc", String(c.n)); poe("ct-juros", c.j > 0 ? String(Math.round(c.j * 1000000) / 10000) : "");
+    if (c.j > 0) { const u = $("ct-ult72"); if (u && u.checked) { u.checked = false; u.dispatchEvent(new Event("input", { bubbles: true })); u.dispatchEvent(new Event("change", { bubbles: true })); } }
+    const q = atCompute(), P = q ? ctPlan(q, ctRead()) : null;
+    let t = "Pagamento aplicado ao atendimento de " + (d.nome || "cliente") + (P ? ": entrada em dinheiro de " + m2(P.dinheiro) + (P.troca > 0 ? ", embarcação por " + m2(P.troca) : "") + " e saldo de " + m2(P.saldo) + " em " + P.parcelas.length + " parcelas de " + (P.parcelas[0] ? m2(P.parcelas[0].v) : "–") : "") + ".";
+    if (P && P.parcelas[0] && Math.abs(P.parcelas[0].v - c.parc) > 1) t += " A parcela ficou diferente da simulada (" + m2(c.parc) + ") porque o valor total do atendimento não é o mesmo do estudo: aplique também o desconto estudado, ou ajuste a entrada.";
+    setText("v-pj-msg", t);
+  }
+  function pvTrocaAplicar() {
+    const id = st.pvAt, d = id ? st.ats.get(id) : null; if (!d) return;
+    const cli = Math.max(0, num(st.pvTroca.cli)), real = Math.max(0, num(st.pvTroca.real));
+    if (st.atId !== id) atOpen(id);
+    [["ct-troca", cli], ["ct-troca-aval", real]].forEach(([el2, v]) => { const e = $(el2); e.value = v > 0 ? String(v) : ""; e.dispatchEvent(new Event("input", { bubbles: true })); });
+    const q = atCompute();
+    setText("v-tr-msg", cli > 0 ? "Troca aplicada ao atendimento de " + (d.nome || "cliente") + ": embarcação por " + money(cli) + " na entrada" + (q ? ", valor total de " + money(q.total) + " e margem real de " + pct(q.margem) : "") + ". Falta escrever o descritivo da embarcação no Atendimento." : "Troca removida do atendimento de " + (d.nome || "cliente") + ".");
+  }
   function pvCarregar() {
     const id = $("pv-at").value, d = id ? st.ats.get(id) : null; if (!d) { setText("pv-msg", "Escolha um atendimento."); return; }
     const c = d.config || {}, kits = {}; KITS.forEach((k) => { if (k.key !== "basico") kits[k.key] = !!(c.kits && c.kits[k.key]); });
@@ -7369,6 +7516,7 @@ realOk = true; barco.visible = false; real.visible = true; chao.position.y = -1.
     Object.assign(st.v, q); st.pvAt = id; st.pvLocal = JSON.parse(JSON.stringify(q)); if (!("motor" in st.pvLocal)) st.pvLocal.motor = st.v.motor;
     const v0 = vendaCompute(), desc = Math.max(0, num(c.desc));
     if (v0 && desc > 0) { const d2 = Math.min(desc, v0.at && v0.at.limite != null ? v0.at.limite : (v0.at && v0.at.maxDesc != null ? v0.at.maxDesc : desc)); q.fechamento = st.v.fechamento = st.pvLocal.fechamento = Math.round(v0.tabela - d2 * (1 + v0.ipi) - (v0.hypOn ? v0.hypPrice * (1 + v0.ipi) : 0)); }
+    { const cp = d.comprador || {}; st.pvTroca = { cli: num(cp.troca) > 0 ? String(num(cp.troca)) : "", real: num(cp.trocaAval) > 0 ? String(num(cp.trocaAval)) : "" }; setText("v-tr-msg", ""); st.pvPag = { modo: "parcela", ent: num(cp.sinal) > 0 ? String(num(cp.sinal)) : "", j: num(String(cp.juros || "").replace(",", ".")) > 0 ? String(cp.juros) : "", n: num(cp.parc) > 0 ? String(num(cp.parc)) : "", p: "" }; setText("v-pj-msg", ""); }
     recalc();
     setText("pv-msg", "Configuração de " + (d.nome || "atendimento") + " carregada. Arraste o preço de fechamento para estudar a margem.");
   }
@@ -7387,11 +7535,17 @@ realOk = true; barco.visible = false; real.visible = true; chao.position.y = -1.
   function pvEncerrar() {
     const volta = st.vServ || st.vAntes; st.pvAt = null; st.pvLocal = null;
     if (volta) PV_KEYS.forEach((k) => { st.v[k] = volta[k]; });
+    st.pvTroca = { cli: "", real: "" }; setText("v-tr-msg", ""); st.pvPag = { modo: "parcela", ent: "", j: "", n: "", p: "" }; setText("v-pj-msg", "");
     recalc(); setText("pv-msg", "Estudo encerrado. A Precificação voltou à configuração geral.");
   }
   (function buildEstudo() {
     if (!$("pv-at")) return;
     $("pv-carregar").addEventListener("click", pvCarregar); $("pv-aplicar").addEventListener("click", pvAplicar); $("pv-encerrar").addEventListener("click", pvEncerrar);
+    [["v-tr-cli", "cli"], ["v-tr-real", "real"]].forEach(([el2, k]) => $(el2).addEventListener("input", (ev) => { st.pvTroca[k] = String(ev.target.value || ""); renderTrocaV(vendaCompute()); }));
+    $("v-tr-aplicar").addEventListener("click", pvTrocaAplicar);
+    [["v-pj-ent", "ent"], ["v-pj-j", "j"], ["v-pj-n", "n"], ["v-pj-p", "p"], ["v-pj-modo", "modo"]].forEach(([el2, k]) => $(el2).addEventListener(k === "modo" ? "change" : "input", (ev) => { st.pvPag[k] = String(ev.target.value || ""); if (/aplicado|Preencha/.test($("v-pj-msg").textContent)) setText("v-pj-msg", ""); renderPagV(vendaCompute()); }));
+    [["v-tr-cli"], ["v-tr-real"]].forEach(([el2]) => $(el2).addEventListener("input", () => renderPagV(vendaCompute())));
+    $("v-pj-aplicar").addEventListener("click", pvPagAplicar);
     $("pv-s-ok").addEventListener("click", async () => {
       const a = $("pv-s1").value, b = $("pv-s2").value;
       if (a.length < 4) { setText("pv-s-msg", "Use pelo menos 4 caracteres."); return; }
