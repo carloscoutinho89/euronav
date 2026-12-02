@@ -323,14 +323,14 @@
   // Forma de pagamento: a mesma lógica da proposta original, recalculada para o total novo (mantém a proporção da entrada, o número de parcelas e as condições).
   function pagamentoTxt(total, pl) {
     total = Math.round(total * 100) / 100; const tv0 = Math.min(total, Math.max(0, +pl.tv || 0)), sinal = tv0 > 0 ? Math.min(total, tv0 + Math.max(0, Math.round((total * (pl.r || 0) - tv0) / 100) * 100)) : Math.min(total, Math.max(0, Math.round(total * (pl.r || 0) * 100) / 100)), saldo   /* com embarcação na entrada, a parte em dinheiro é arredondada à centena */ = Math.round((total - sinal) * 100) / 100;
-    const n = saldo > 0 ? Math.min(36, Math.max(1, Math.round(pl.n) || 1)) : 0, parcelas = [], jr = n ? Math.max(0, +pl.j || 0) : 0, jTxt = (jr * 100).toLocaleString("pt-BR", { maximumFractionDigits: 2 }) + "% ao mês";   // jr: juros ao mês das parcelas (tabela Price)
+    const n = saldo > 0 ? Math.min(24, Math.max(1, Math.round(pl.n) || 1)) : 0, parcelas = [];
     // embarcação do cliente na entrada: o valor dela é fixo; o restante da entrada é em dinheiro
     const tv = Math.min(sinal, Math.max(0, +pl.tv || 0)), din = Math.round((sinal - tv) * 100) / 100, td = tv > 0 && pl.td ? " (" + String(pl.td).replace(/[.\s]+$/, "") + ")" : "";
     const tTxt = tv > 0 ? (din > 0 ? m2(din) + " em dinheiro e " + m2(tv) + " na embarcação do cliente" + td : "com a entrega da embarcação do cliente" + td) : "";
-    if (n) { const base = jr > 0 ? Math.round(saldo * jr / (1 - Math.pow(1 + jr, -n)) * 100) / 100 : Math.floor(saldo / n * 100) / 100; for (let i = 0; i < n; i++) parcelas.push(jr > 0 ? base : (i === n - 1 ? Math.round((saldo - base * (n - 1)) * 100) / 100 : base)); }
+    if (n) { const base = Math.floor(saldo / n * 100) / 100; for (let i = 0; i < n; i++) parcelas.push(i === n - 1 ? Math.round((saldo - base * (n - 1)) * 100) / 100 : base); }
     let pagamento = "Sem juros, com pagamento até a entrega.";
     if (sinal > 0 && saldo <= 0) pagamento = "Pagamento integral de " + m2(total) + (tv > 0 ? (din > 0 ? ", sendo " : ", ") + tTxt : "") + ".";
-    else { const pc = total > 0 ? Math.round(sinal / total * 100) : 0; let t = sinal > 0 ? "Entrada de " + m2(sinal) + " (" + pc + "% do valor)" + (tv > 0 ? (din > 0 ? ": " : ", ") + tTxt : "") + "." : ""; if (parcelas.length) { const k = parcelas.length, iguais = parcelas.every((x) => Math.abs(x - parcelas[0]) < 1); t += (sinal > 0 ? " Saldo de " + m2(saldo) : "Valor total") + " em " + k + (k === 1 ? " parcela" : " parcelas") + (iguais ? " de " + m2(parcelas[0]) : "") + (pl.u ? ", com a última 72 horas antes da entrega" : "") + (jr > 0 ? ", já com juros de " + jTxt : "") + "."; } pagamento = t.trim() + (jr > 0 ? "" : " Sem juros, com pagamento até a entrega."); }
+    else { const pc = total > 0 ? Math.round(sinal / total * 100) : 0; let t = sinal > 0 ? "Entrada de " + m2(sinal) + " (" + pc + "% do valor)" + (tv > 0 ? (din > 0 ? ": " : ", ") + tTxt : "") + "." : ""; if (parcelas.length) { const k = parcelas.length, iguais = parcelas.every((x) => Math.abs(x - parcelas[0]) < 1); t += (sinal > 0 ? " Saldo de " + m2(saldo) : "Valor total") + " em " + k + (k === 1 ? " parcela" : " parcelas") + (iguais ? " de " + m2(parcelas[0]) : "") + (pl.u ? ", com a última 72 horas antes da entrega" : "") + "."; } pagamento = t.trim() + " Sem juros, com pagamento até a entrega."; }
     if (pl.c) pagamento += " Parcelas depois da entrega com reajuste pelo CDI + 1% ao mês.";
     return pagamento;
   }
