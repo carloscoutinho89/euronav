@@ -1223,19 +1223,50 @@ if (pt.est) {   // o estofado do modelo é uma peça só: separa o assento do ni
       { const sh = new T.Shape(); [[5.1, -0.52], [5.34, -0.372], [5.747, -0.318], [6.228, -0.256], [6.228, 0.256], [5.747, 0.318], [5.34, 0.372], [5.1, 0.52]].forEach(([x, z], i) => (i ? sh.lineTo(x, z) : sh.moveTo(x, z))); sh.closePath();
         const ge = new T.ExtrudeGeometry(sh, { depth: 0.026, bevelEnabled: true, bevelThickness: 0.012, bevelSize: 0.012, bevelSegments: 3 }); ge.rotateX(-Math.PI / 2);
         const o = new T.Mesh(ge, matR.est); o.position.y = 0.938; gR.sol.add(o); sombra(gR.sol); }
-      // capota de proa (opcional): a própria capota de popa do modelo (lona e armação), espelhada e em escala menor, com os pés no topo dos tubulões
-      if (pt.lona && pt.caparm) { malha(pt.lona, matR.lona, gR.capProa); malha(pt.caparm, matR.inox, gR.capProa);
-        if (pt.lonalogo) {   /* a logo da capota de popa também na de proa: mesma posição no teto e mesma direção (a capota de proa é a de popa espelhada, então a logo é espelhada de volta) */
-          const capProaLogo = true, gt = new T.Group(), ml0 = matR.lona.clone(); ml0.side = T.DoubleSide; const lm0 = malha(pt.lona, ml0, gt); lm0.geometry.computeBoundingBox();
-          const XC = (lm0.geometry.boundingBox.min.x + lm0.geometry.boundingBox.max.x) / 2, rc = new T.Raycaster(), topo = (x, z) => { rc.set(new T.Vector3(x, 4, z), new T.Vector3(0, -1, 0)); const h = rc.intersectObject(lm0, false); return h.length ? h[0].point.y : null; };
-          const d = { pos: pt.lonalogo.pos.slice(), nor: pt.lonalogo.nor.slice(), idx: pt.lonalogo.idx.slice() }, nv = d.pos.length / 3; let gx0 = 9, gx1 = -9, gz0 = 9, gz1 = -9;
-          for (let i = 0; i < nv; i++) { const x = d.pos[3 * i], z = d.pos[3 * i + 2]; gx0 = Math.min(gx0, x); gx1 = Math.max(gx1, x); gz0 = Math.min(gz0, z); gz1 = Math.max(gz1, z); }
-          const NG = 7, dif = []; for (let a1 = 0; a1 < NG; a1++) for (let c1 = 0; c1 < NG; c1++) { const x = gx0 + (gx1 - gx0) * a1 / (NG - 1), z = gz0 + (gz1 - gz0) * c1 / (NG - 1), y0 = topo(x, z), y1 = topo(2 * XC - x, z); dif.push(y0 !== null && y1 !== null ? y1 - y0 : 0); }
-          const delta = (x, z) => { const fa = Math.min(NG - 1.0001, Math.max(0, (x - gx0) / (gx1 - gx0) * (NG - 1))), fc = Math.min(NG - 1.0001, Math.max(0, (z - gz0) / (gz1 - gz0) * (NG - 1))), a1 = Math.floor(fa), c1 = Math.floor(fc), u = fa - a1, v = fc - c1; return dif[a1 * NG + c1] * (1 - u) * (1 - v) + dif[(a1 + 1) * NG + c1] * u * (1 - v) + dif[a1 * NG + c1 + 1] * (1 - u) * v + dif[(a1 + 1) * NG + c1 + 1] * u * v; };
-          for (let i = 0; i < nv; i++) { const x = d.pos[3 * i], z = d.pos[3 * i + 2]; d.pos[3 * i + 1] += delta(x, z); d.pos[3 * i] = 2 * XC - x; }
+      // capota de proa (opcional), conforme o projeto (16/12): a capota de popa do modelo (lona e armação) espelhada, começando logo à frente da de popa e indo
+      // até perto do bico. É mais comprida e mais plana que a de popa, afina em trapézio para a proa, tem os pés na borda de fibra
+      // junto aos tubulões, a logo perto da ponta de proa (apontando para a popa) e duas cintas da frente da capota até o bico.
+      if (pt.lona && pt.caparm) {
+        const CP = { x0: 1.714, x1: 3.971, xa: 4.10, xf: 6.80, yp: 1.107, yf: 1.30, hw0: 1.147, fp: 0.951 };   // popa: x da lona e pé da armação; proa: x de início e fim e altura dos pés
+        const cpK = (CP.xf - CP.xa) / (CP.x1 - CP.x0);
+        // largura: bem mais estreita que a de popa (medido nas imagens do projeto): 0,65 m de meia largura atrás, afinando em linha reta até 0,60 m na ponta de proa. Tem de ser em linha reta:
+        // os vincos da lona do modelo têm emendas no meio das arestas e, se deixassem de ser retos, abririam frestas no tecido.
+        const cpLarg = (xx) => (0.65 - 0.05 * (xx - CP.xa) / (CP.xf - CP.xa)) / CP.hw0;
+        // a armação acompanha a lona em cima e abre para fora até os pés, que continuam na borda de fibra junto aos tubulões (t: 0 no pé, 1 na lona)
+        const cpZ = (z, xx, t) => { const f = CP.fp + (cpLarg(xx) - CP.fp) * t; return [z * f, f]; };
+        // A lona tem duas faces a 5 mm uma da outra, com triângulos grandes e diferentes em cada face. Por isso a altura dela muda por uma inclinação
+        // reta (sobe na ponta de proa, desce atrás): assim as duas faces continuam paralelas. A armação é de tubos finos e acompanha a lona (ver cpArm).
+        const cpTopo = (() => { const P = pt.lona.pos, NB = 24, t = new Array(NB + 1).fill(-9);
+          for (let i = 0; i < P.length; i += 3) { const b = Math.min(NB, Math.max(0, Math.round((P[i] - CP.x0) / (CP.x1 - CP.x0) * NB))); if (P[i + 1] > t[b]) t[b] = P[i + 1]; }
+          for (let b = 1; b <= NB; b++) if (t[b] < 0) t[b] = t[b - 1]; for (let b = NB - 1; b >= 0; b--) if (t[b] < 0) t[b] = t[b + 1];
+          return (u) => { const f = Math.min(NB, Math.max(0, u * NB)), a = Math.min(NB - 1, Math.floor(f)); return t[a] + (t[a + 1] - t[a]) * (f - a); }; })();
+        const cpSobe = (u) => 0.262 - 0.331 * u;   // teto: 2,17 m na ponta de proa, 2,39 m atrás (a de popa tem 2,46 m na frente)
+        // armação: os 35 cm de cima acompanham a lona sem mudar de forma (as barras continuam por baixo do tecido); daí para baixo a altura é ajustada
+        // aos poucos até os pés, que ficam em CP.yf. Devolve [altura nova, quanto a altura estica naquele ponto].
+        const cpArm = (y, u) => { const uc = Math.min(1, Math.max(0, u)), tp = cpTopo(uc), yb = tp - 0.35, dl = cpSobe(u); if (y >= yb) return [y + dl, 1, 1];
+          const hs = yb - CP.yp, hb = yb + dl - CP.yf, c = hs / hb - 1, t = (y - CP.yp) / hs; return [CP.yf + hb * (t + c * (t * t - t)), (hb / hs) * (1 + c * (2 * t - 1)), Math.max(0, t)]; };
+        const cpPonto = (x, y, z) => { const u = (x - CP.x0) / (CP.x1 - CP.x0), xx = CP.xa + (1 - u) * (CP.xf - CP.xa), a = cpArm(y, u), zz = cpZ(z, xx, a[2]); return [xx, a[0], zz[0], u, a[1], zz[1]]; };
+        const cpMalha = (D, tecido) => { const P = D.pos.slice(), N = D.nor ? D.nor.slice() : null, I = D.idx.slice();
+          for (let i = 0; i < P.length; i += 3) { const x = P[i], y = P[i + 1], q = cpPonto(x, y, P[i + 2]); P[i] = q[0]; P[i + 1] = tecido ? y + cpSobe(q[3]) : q[1]; P[i + 2] = q[2];
+            if (N) { const g = tecido ? -0.331 / (CP.x1 - CP.x0) : 0, nx = -(N[i] - g * N[i + 1]) / cpK, ny = tecido ? N[i + 1] : N[i + 1] / Math.max(0.3, q[4]), nz = N[i + 2] / q[5], l = Math.hypot(nx, ny, nz) || 1; N[i] = nx / l; N[i + 1] = ny / l; N[i + 2] = nz / l; } }
+          for (let t = 0; t < I.length; t += 3) { const q = I[t + 1]; I[t + 1] = I[t + 2]; I[t + 2] = q; }   /* espelhada: inverte o sentido dos triângulos */
+          return { pos: P, nor: N, idx: I }; };
+        const cpLona = cpMalha(pt.lona, true); malha(cpLona, matR.lona, gR.capProa); malha(cpMalha(pt.caparm), matR.inox, gR.capProa);
+        if (pt.lonalogo) {   /* a logo vai inteira, sem esticar: mesmo tamanho da de popa, deitada sobre o teto da capota de proa */
+          const capProaLogo = true, mb = new T.MeshBasicMaterial({ side: T.DoubleSide }), rc = new T.Raycaster();
+          const solta = (D) => { const ge = new T.BufferGeometry(); ge.setAttribute("position", new T.BufferAttribute(D.pos, 3)); ge.setIndex(new T.BufferAttribute(D.idx, 1)); return new T.Mesh(ge, mb); };
+          const mPopa = solta(pt.lona), mProa = solta(cpLona), topo = (m, x, z) => { rc.set(new T.Vector3(x, 5, z), new T.Vector3(0, -1, 0)); const h = rc.intersectObject(m, false); return h.length ? h[0].point.y : null; };
+          const d = { pos: pt.lonalogo.pos.slice(), nor: pt.lonalogo.nor.slice(), idx: pt.lonalogo.idx.slice() }, nv = d.pos.length / 3; let gx0 = 9, gx1 = -9;
+          for (let i = 0; i < nv; i++) { gx0 = Math.min(gx0, d.pos[3 * i]); gx1 = Math.max(gx1, d.pos[3 * i]); }
+          const xc = (gx0 + gx1) / 2, xcP = cpPonto(xc, 0, 0)[0];
+          for (let i = 0; i < nv; i++) { const x = d.pos[3 * i], y = d.pos[3 * i + 1], z = d.pos[3 * i + 2], y0 = topo(mPopa, x, z), xn = xcP - (x - xc), y1 = topo(mProa, xn, z);
+            d.pos[3 * i] = xn; d.pos[3 * i + 1] = y1 !== null && y0 !== null ? y1 + (y - y0) : y + cpSobe((x - CP.x0) / (CP.x1 - CP.x0)); }
           for (let t = 0; t < d.idx.length; t += 3) { const q = d.idx[t + 1]; d.idx[t + 1] = d.idx[t + 2]; d.idx[t + 2] = q; }
+          mPopa.geometry.dispose(); mProa.geometry.dispose(); mb.dispose();
           const ml = matR.lonalogo.clone(); ml.side = T.DoubleSide; const lg = malha(d, ml, gR.capProa); lg.geometry.computeVertexNormals(); }
-        const S = [-0.68, 0.85, 0.83], pe = [3.13, 1.107], alvo = [5.6, 1.185]; gR.capProa.scale.set(S[0], S[1], S[2]); gR.capProa.position.set(alvo[0] - S[0] * pe[0], alvo[1] - S[1] * pe[1], 0); }
+        [-1, 1].forEach((sd) => {   /* cintas: da barra da frente da capota até o bico, uma de cada bordo */
+          const q = cpPonto(1.76, 1.78, sd * 0.72), p0 = new T.Vector3(q[0], q[1], q[2]), p1 = new T.Vector3(7.35, 1.30, sd * 0.42), dv = p1.clone().sub(p0);
+          const ct = new T.Mesh(new T.CylinderGeometry(0.006, 0.006, dv.length(), 8), matR.inox); ct.position.copy(p0).addScaledVector(dv, 0.5); ct.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), dv.clone().normalize()); ct.castShadow = true; gR.capProa.add(ct); }); }
       else { const DY = 0.77; gR.capProa.position.y = DY;
         capota({ pai: gR.capProa, x0: 4.95, x1: 6.45, alt: 2.24 - DY, meia: 0.9, arcos: [5.0, 6.4], logo: false, hinge: 5.7,
           cintaF: (s) => new T.Vector3(7.0, 1.3 - DY, s * 0.56), cintaT: (s) => new T.Vector3(4.3, 1.09 - DY, s * 1.19) }); }
@@ -2191,7 +2222,7 @@ realOk = true; barco.visible = false; real.visible = true; chao.position.y = -1.
 /* marcador de versão e diagnóstico: só aparece quando o endereço tem ?v=NN (o mesmo que a equipe usa para furar o cache); o cliente não vê */
 (function () { try {
   if (!/[?&]v=/.test(location.search)) return;
-  var e = document.createElement("div"); e.id = "versao-cfg"; e.textContent = "Configurador v117 · 08/12";
+  var e = document.createElement("div"); e.id = "versao-cfg"; e.textContent = "Configurador v120 · 16/12";
   e.style.cssText = "position:fixed;left:8px;bottom:6px;z-index:60;max-width:92vw;font:11px/1.35 system-ui,sans-serif;letter-spacing:.03em;color:#c9ccd2;background:rgba(0,0,0,.6);padding:5px 9px;border-radius:12px;pointer-events:none";
   document.body.appendChild(e);
   var nav = (function () { try { var b = (navigator.userAgentData && navigator.userAgentData.brands) || [], nomes = b.map(function (x) { return x.brand; }).join(" "); if (/Edge/i.test(nomes) || /Edg\//.test(navigator.userAgent)) return "Edge"; if (/Chrome/i.test(nomes) || /Chrome\//.test(navigator.userAgent)) return "Chrome"; if (/Safari/.test(navigator.userAgent)) return "Safari"; if (/Firefox/.test(navigator.userAgent)) return "Firefox"; } catch (x) {} return "navegador?"; })();
@@ -2199,7 +2230,7 @@ realOk = true; barco.visible = false; real.visible = true; chao.position.y = -1.
   var n = 0, lentos = 0, ult = 0, t0 = performance.now(), cv = null;
   (function tick(t) { n++; if (ult && t - ult > 25) lentos++; ult = t;
     if (t - t0 >= 1000) { cv = cv || document.querySelector("#at-3d-v canvas"); var pr = cv && cv.clientWidth ? cv.width / cv.clientWidth : 0;
-      e.innerHTML = "Configurador v117 · 08/12 · " + Math.round(n * 1000 / (t - t0)) + " fps · res " + (pr ? pr.toFixed(2) + "x" : "-") + (window.__b3dOrc ? " (orçamento " + (window.__b3dOrc / 1e6).toFixed(2) + " MP" + (window.__b3dSw ? ", por software" : "") + ")" : "") + " · " + lentos + " quadros lentos/s · 3D " + (window.__b3dNivel != null ? ["básico", "médio", "alto"][window.__b3dNivel] : "-") + "<br>" + nav + " · " + gpuTxt() + " · tela " + (window.devicePixelRatio || 1) + "x"; n = 0; lentos = 0; t0 = t; }
+      e.innerHTML = "Configurador v120 · 16/12 · " + Math.round(n * 1000 / (t - t0)) + " fps · res " + (pr ? pr.toFixed(2) + "x" : "-") + (window.__b3dOrc ? " (orçamento " + (window.__b3dOrc / 1e6).toFixed(2) + " MP" + (window.__b3dSw ? ", por software" : "") + ")" : "") + " · " + lentos + " quadros lentos/s · 3D " + (window.__b3dNivel != null ? ["básico", "médio", "alto"][window.__b3dNivel] : "-") + "<br>" + nav + " · " + gpuTxt() + " · tela " + (window.devicePixelRatio || 1) + "x"; n = 0; lentos = 0; t0 = t; }
     requestAnimationFrame(tick); })(performance.now());
 } catch (x) { /* sem marcador */ } })();
 </script>
@@ -2245,6 +2276,6 @@ realOk = true; barco.visible = false; real.visible = true; chao.position.y = -1.
   if (m) { abrir(m[1]); setTimeout(enviar, 400); }
 } catch (x) { /* sem acesso por código */ } })();
 </script>
-<style>#versao-fixa{position:fixed;right:8px;bottom:calc(5px + env(safe-area-inset-bottom,0px));z-index:5;font:10px/1 system-ui,-apple-system,sans-serif;letter-spacing:.04em;color:rgba(150,155,165,.55);pointer-events:none;user-select:none}</style><div id="versao-fixa" aria-hidden="true">v117</div>
+<style>#versao-fixa{position:fixed;right:8px;bottom:calc(5px + env(safe-area-inset-bottom,0px));z-index:5;font:10px/1 system-ui,-apple-system,sans-serif;letter-spacing:.04em;color:rgba(150,155,165,.55);pointer-events:none;user-select:none}</style><div id="versao-fixa" aria-hidden="true">v120</div>
 </body>
 </html>
